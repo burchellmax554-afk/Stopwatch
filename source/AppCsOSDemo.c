@@ -161,7 +161,7 @@ static void appStartTask(void *p_arg) {
 * Uses OSTimeDelay to signal the Task2 semaphore every second.
 * It also toggles the green LED every 100ms.
 *****************************************************************************************/
-static void appTask1(void *p_arg){
+static void appTaskTimerOut(void *p_arg){
 
     INT8U timcntr = 0;                              /* Counter for one second flag      */
     OS_ERR os_err;
@@ -174,59 +174,22 @@ static void appTask1(void *p_arg){
     while(1){
     
         DB1_TURN_OFF();                             /* Turn off debug bit while waiting */
-    	OSTimeDly(100,OS_OPT_TIME_PERIODIC,&os_err);     /* Task period = 100ms   */
+    	OSTimeDly(10,OS_OPT_TIME_PERIODIC,&os_err);     /* Task period = 10ms   */
         assert(os_err == OS_ERR_NONE);
         DB1_TURN_ON();                          /* Turn on debug bit while ready/running*/
-        if((LedEnState == GREEN_ON)||(LedEnState == BOTH_ON)){
-        	GREEN_TOGGLE();
-        }else{
-        }
         timcntr++;
-        if(timcntr == 10){                     /* Signal Task2 every second             */
-            (void)OSTaskSemPost(&appTask2TCB,OS_OPT_POST_NONE,&os_err);
-            assert(os_err == OS_ERR_NONE);
-            timcntr = 0;
-        }else{
-        }
+           /* Signal Task2 every 10ms            */
+        	BIOPutStrg("Counter: ");
+        	BIOPutNum(timcntr);
+        	BIOOutCRLF();
     }
-}
 
 /*****************************************************************************************
 * TASK #2
-* Pends on its semaphore and toggles the red LED every second
-*****************************************************************************************/
-static void appTask2(void *p_arg){
-
-    OS_ERR os_err;
-
-    (void)p_arg;
-    // Announce the start of Task2
-    BIOPutStrg("Task2 has started");
-    BIOOutCRLF();
-
-    while(1) {                                  /* wait for Task 1 to signal semaphore  */
-
-        DB2_TURN_OFF();                         /* Turn off debug bit while waiting     */
-        OSTaskSemPend(0,                        /* No timeout                           */
-                      OS_OPT_PEND_BLOCKING,     /* Block until posted                   */
-                      &cycCnt,                  /* timestamp destination. Make NULL pointer if not using timestamp */
-                      &os_err);
-        assert(os_err == OS_ERR_NONE);
-        //calculate the task switch time using timestamp. Remove if not using timestamps.
-        cycCntDiff = CPU_TS32_to_uSec(OS_TS_GET() - cycCnt); //confirmed by measurement
-        DB2_TURN_ON();                          /* Turn on debug bit while ready/running*/
-        if((LedEnState == RED_ON)||(LedEnState == BOTH_ON)){
-        	RED_TOGGLE();
-        }else{
-        }
-    }
-}
-/*****************************************************************************************
-* TASK #3
 * Pends on a SW2 press to change LED masks.
 * Green on -> Red on -> Both on -> repeat.
 *****************************************************************************************/
-static void appTask3(void *p_arg){
+static void appTaskTimerControl(void *p_arg){
 
     OS_ERR os_err;
     INT32U sw_in = 0;
