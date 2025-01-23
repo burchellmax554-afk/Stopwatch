@@ -20,26 +20,23 @@
 * Allocate task control blocks
 *****************************************************************************************/
 static OS_TCB appTaskStartTCB;
-static OS_TCB appTask1TCB;
-static OS_TCB appTask2TCB;
-static OS_TCB appTask3TCB;
+static OS_TCB appTaskTimerOutTCB;
+static OS_TCB appTaskTimerControlTCB;
 
 /*****************************************************************************************
 * Allocate task stack space.
 *****************************************************************************************/
 static CPU_STK appTaskStartStk[APP_CFG_TASK_START_STK_SIZE];
-static CPU_STK appTask1Stk[APP_CFG_TASK1_STK_SIZE];
-static CPU_STK appTask2Stk[APP_CFG_TASK2_STK_SIZE];
-static CPU_STK appTask3Stk[APP_CFG_TASK3_STK_SIZE];
+static CPU_STK appTaskTimerOutStk[APP_CFG_TASK1_STK_SIZE];
+static CPU_STK appTaskTimerControlStk[APP_CFG_TASK3_STK_SIZE];
 
 /*****************************************************************************************
 * Task Function Prototypes. 
 *   - Private if in the same module as startup task. Otherwise public.
 *****************************************************************************************/
 static void  appStartTask(void *p_arg);
-static void  appTask1(void *p_arg);
-static void  appTask2(void *p_arg);
-static void  appTask3(void *p_arg);
+static void  appTaskTimerOut(void *p_arg);
+static void  appTaskTimerControl(void *p_arg);
 
 /*****************************************************************************************
 * Variables used for timestamp analysis. Made global for the Global Variable view in
@@ -107,12 +104,12 @@ static void appStartTask(void *p_arg) {
     SwInit();
 
 
-    OSTaskCreate(&appTask1TCB,                  /* Create Task 1                    */
-                "App Task1 ",
-                appTask1,
+    OSTaskCreate(&appTaskTimerOutTCB,                  /* Create Task TimerOut                    */
+                "App Task TimerOut",
+                appTaskTimerOut,
                 (void *) 0,
                 APP_CFG_TASK1_PRIO,
-                &appTask1Stk[0],
+                &appTaskTimerOutStk[0],
                 (APP_CFG_TASK1_STK_SIZE / 10u),
                 APP_CFG_TASK1_STK_SIZE,
                 0,
@@ -122,27 +119,12 @@ static void appStartTask(void *p_arg) {
                 &os_err);
     assert(os_err == OS_ERR_NONE);
 
-    OSTaskCreate(&appTask2TCB,    /* Create Task 2                    */
-                "App Task2 ",
-                appTask2,
-                (void *) 0,
-                APP_CFG_TASK2_PRIO,
-                &appTask2Stk[0],
-                (APP_CFG_TASK2_STK_SIZE / 10u),
-                APP_CFG_TASK2_STK_SIZE,
-                0,
-                0,
-                (void *) 0,
-                (OS_OPT_TASK_NONE),
-                &os_err);
-    assert(os_err == OS_ERR_NONE);
-
-    OSTaskCreate(&appTask3TCB,    /* Create Task 3                    */
-                "App Task3 ",
-                appTask3,
+    OSTaskCreate(&appTaskTimerControlTCB,    /* Create Task TimerControl                    */
+                "App Task TimerControl",
+                appTaskTimerControl,
                 (void *) 0,
                 APP_CFG_TASK3_PRIO,
-                &appTask3Stk[0],
+                &appTaskTimerControlStk[0],
                 (APP_CFG_TASK3_STK_SIZE / 10u),
                 APP_CFG_TASK3_STK_SIZE,
                 0,
@@ -158,72 +140,111 @@ static void appStartTask(void *p_arg) {
 
 /*****************************************************************************************
 * TASK #1
-* Uses OSTimeDelay to signal the Task2 semaphore every second.
-* It also toggles the green LED every 100ms.
+* Renamed to appTaskTimerOut
+* Uses OSTimeDelay to output the counter value every 10ms.
 *****************************************************************************************/
 static void appTaskTimerOut(void *p_arg){
 
-    INT8U timcntr = 0;                              /* Counter for one second flag      */
+    INT8U timcntr = 0;        /* Counter for hundredths of a second */
+    INT8U hundreth_s = 0;
+    INT8U tenth_s = 0;
+    INT8U s = 0;
+    INT8U ten_s = 0;
+    INT8U m = 0;
+    INT8U ten_m = 0;
+
     OS_ERR os_err;
     (void)p_arg;
-    
-    // Announce the start of Task1
-    BIOPutStrg("Task1 has started");
-    BIOOutCRLF();
 
-    while(1){
-    
-        DB1_TURN_OFF();                             /* Turn off debug bit while waiting */
-    	OSTimeDly(10,OS_OPT_TIME_PERIODIC,&os_err);     /* Task period = 10ms   */
+    while(1) {
+
+        DB1_TURN_OFF();                         /* Turn off debug bit while waiting */
+        OSTimeDly(10, OS_OPT_TIME_PERIODIC, &os_err);     /* Task period = 10ms */
         assert(os_err == OS_ERR_NONE);
         DB1_TURN_ON();                          /* Turn on debug bit while ready/running*/
+
+        if((LedEnState == GREEN_ON) || (LedEnState == BOTH_ON)){
+            GREEN_TOGGLE();
+        }
+
         timcntr++;
-           /* Signal Task2 every 10ms            */
-        	BIOPutStrg("Counter: ");
-        	BIOPutNum(timcntr);
-        	BIOOutCRLF();
+        hundreth_s = timcntr;  /* Update hundredths of a second counter */
+
+        /* Update counter variables based on current value of timcntr */
+        if (hundreth_s == 10) {
+            tenth_s++;
+            timcntr = 0; // Reset for the next 10 hundredths
+        }
+
+        if (tenth_s == 10) {
+            s++;
+            tenth_s = 0;
+        }
+        if (s == 10) {
+            ten_s++;
+            s = 0;
+        }
+        if (ten_s == 6) {
+            m++;
+            ten_s = 0;
+        }
+        if (m == 10) {
+            ten_m++;
+            m = 0;
+        }
+
+        /* Once 10 minutes has passed, print a message */
+        if (ten_m == 6) {
+            BIOPutStrg("Timer limit reached\n");
+            timcntr = 0; // Reset counter
+            hundreth_s = 0;
+            tenth_s = 0;
+            s = 0;
+            ten_s = 0;
+            m = 0;
+            ten_m = 0;
+        }
+
+        /* Output the current counter value */
+        BIOPutStrg("Timer: ");
+
+        BIOPutInt(ten_m);
+        BIOPutInt(m);
+        BIOPutStrg(":");
+        BIOPutInt(ten_s);
+        BIOPutInt(s);
+        BIOPutStrg(".");
+        BIOPutInt(tenth_s);
+        BIOPutInt(hundreth_s);
+
+        BIOOutCRLF();
     }
+}
 
 /*****************************************************************************************
 * TASK #2
-* Pends on a SW2 press to change LED masks.
-* Green on -> Red on -> Both on -> repeat.
+* Renamed to appTaskTimerControl
 *****************************************************************************************/
 static void appTaskTimerControl(void *p_arg){
 
     OS_ERR os_err;
-    INT32U sw_in = 0;
+
     (void)p_arg;
 
-    // Announce the start of Task3
-    BIOPutStrg("Task3 has started");
-    BIOOutCRLF();
+    while(1) {                                  /* wait for TaskTimerOut to signal semaphore  */
 
-    while(1) {
-        DB3_TURN_OFF();
-        sw_in = SwPend(0, &os_err);
+        DB2_TURN_OFF();                         /* Turn off debug bit while waiting     */
+        OSTaskSemPend(0,                        /* No timeout                           */
+                      OS_OPT_PEND_BLOCKING,     /* Block until posted                   */
+                      &cycCnt,                  /* timestamp destination. Make NULL pointer if not using timestamp */
+                      &os_err);
         assert(os_err == OS_ERR_NONE);
-        DB3_TURN_ON();
-        /* First turn off the LEDs to initialize */
-        RED_TURN_OFF();
-        GREEN_TURN_OFF();
-        if(GPIO_PIN(SW2_BIT) & sw_in){
-        	switch(LedEnState){
-        	case(RED_ON):
-				LedEnState = GREEN_ON;
-        		break;
-        	case(GREEN_ON):
-				LedEnState = BOTH_ON;
-        		break;
-        	case(BOTH_ON):
-				LedEnState = RED_ON;
-        		break;
-        	default:
-        		LedEnState = RED_ON;
-				break;
-        	}
+        //calculate the task switch time using timestamp. Remove if not using timestamps.
+        cycCntDiff = CPU_TS32_to_uSec(OS_TS_GET() - cycCnt); //confirmed by measurement
+        DB2_TURN_ON();                          /* Turn on debug bit while ready/running*/
+        if((LedEnState == RED_ON)||(LedEnState == BOTH_ON)){
+        	RED_TOGGLE();
+        }else{
         }
     }
 }
-/********************************************************************************/
-
