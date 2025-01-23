@@ -31,7 +31,7 @@ static CPU_STK appTaskTimerOutStk[APP_CFG_TASK1_STK_SIZE];
 static CPU_STK appTaskTimerControlStk[APP_CFG_TASK3_STK_SIZE];
 
 /*****************************************************************************************
-* Task Function Prototypes. 
+* Task Function Prototypes.
 *   - Private if in the same module as startup task. Otherwise public.
 *****************************************************************************************/
 static void  appStartTask(void *p_arg);
@@ -205,19 +205,39 @@ static void appTaskTimerOut(void *p_arg){
             ten_m = 0;
         }
 
-        /* Output the current counter value */
-        BIOPutStrg("Timer: ");
+        char time_str[2];  // Buffer to store the single char + null terminator
 
-        BIOPutInt(ten_m);
-        BIOPutInt(m);
+        time_str[0] = ten_m + '0';  // Convert 'ten_m' to a character
+        time_str[1] = '\0';  // Null-terminate the string
+        BIOPutStrg(time_str);  // Print the string
+
+        time_str[0] = m + '0';  // Convert 'm' to a character
+        time_str[1] = '\0';  // Null-terminate the string
+        BIOPutStrg(time_str);  // Print the string
+
         BIOPutStrg(":");
-        BIOPutInt(ten_s);
-        BIOPutInt(s);
-        BIOPutStrg(".");
-        BIOPutInt(tenth_s);
-        BIOPutInt(hundreth_s);
 
-        BIOOutCRLF();
+        time_str[0] = ten_s + '0';  // Convert 'ten_s' to a character
+        time_str[1] = '\0';  // Null-terminate the string
+        BIOPutStrg(time_str);
+
+        time_str[0] = s + '0';  // Convert 's' to a character
+        time_str[1] = '\0';  // Null-terminate the string
+        BIOPutStrg(time_str);
+
+        BIOPutStrg(".");
+
+        // Example for 'tenth_s' and 'hundreth_s':
+        time_str[0] = tenth_s + '0';  // Convert 'tenth_s' to a character
+        time_str[1] = '\0';  // Null-terminate the string
+        BIOPutStrg(time_str);
+
+        time_str[0] = hundreth_s + '0';  // Convert 'hundreth_s' to a character
+        time_str[1] = '\0';  // Null-terminate the string
+        BIOPutStrg(time_str);
+
+        BIOOutCRLF();  // Line break
+
     }
 }
 
@@ -239,6 +259,7 @@ static void appTaskTimerControl(void *p_arg){
                       &cycCnt,                  /* timestamp destination. Make NULL pointer if not using timestamp */
                       &os_err);
         assert(os_err == OS_ERR_NONE);
+
         //calculate the task switch time using timestamp. Remove if not using timestamps.
         cycCntDiff = CPU_TS32_to_uSec(OS_TS_GET() - cycCnt); //confirmed by measurement
         DB2_TURN_ON();                          /* Turn on debug bit while ready/running*/
