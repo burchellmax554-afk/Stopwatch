@@ -46,12 +46,6 @@ static CPU_TS cycCnt;
 static CPU_TS cycCntDiff;
 
 /*****************************************************************************************
-* Variables and typedef used for LED enable state.
-*****************************************************************************************/
-typedef enum{RED_ON,GREEN_ON,BOTH_ON} LED_EN_STATES;
-static LED_EN_STATES LedEnState = BOTH_ON;
-
-/*****************************************************************************************
 * main()
 *****************************************************************************************/
 void main(void) {
@@ -163,10 +157,6 @@ static void appTaskTimerOut(void *p_arg){
         assert(os_err == OS_ERR_NONE);
         DB1_TURN_ON();                          /* Turn on debug bit while ready/running*/
 
-        if((LedEnState == GREEN_ON) || (LedEnState == BOTH_ON)){
-            GREEN_TOGGLE();
-        }
-
         timcntr++;
         hundreth_s = timcntr;  /* Update hundredths of a second counter */
 
@@ -263,9 +253,6 @@ static void appTaskTimerControl(void *p_arg){
         //calculate the task switch time using timestamp. Remove if not using timestamps.
         cycCntDiff = CPU_TS32_to_uSec(OS_TS_GET() - cycCnt); //confirmed by measurement
         DB2_TURN_ON();                          /* Turn on debug bit while ready/running*/
-        if((LedEnState == RED_ON)||(LedEnState == BOTH_ON)){
-        	RED_TOGGLE();
-        }else{
-        }
     }
 }
+
