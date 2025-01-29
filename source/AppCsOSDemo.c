@@ -6,16 +6,18 @@
 * If CsOS is working the green LED should toggle every 100ms and the red LED
 * should toggle every 1 second. SW2 can be used to mask off one of the LEDs.
 * Version 2024.2
-* 10/06/2024, Todd Morton
+* 10/06/2024, Max Burchell
 *****************************************************************************************/
+// EECE444 Lab 2
 #include "MCUType.h"
 #include "os.h"
 #include "FRDM_MCXN947ClkCfg.h"
 #include "FRDM_MCXN947_GPIO.h"
 #include "CsOS_SW.h"
 #include "BasicIO.h"
-
 #include "app_cfg.h"
+
+
 /*****************************************************************************************
 * Allocate task control blocks
 *****************************************************************************************/
@@ -255,4 +257,5 @@ static void appTaskTimerControl(void *p_arg){
         DB2_TURN_ON();                          /* Turn on debug bit while ready/running*/
     }
 }
+
 

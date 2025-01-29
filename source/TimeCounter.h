@@ -1,12 +1,20 @@
-#ifndef TIMECOUNTER_H
-#define TIMECOUNTER_H
+#ifndef TIMECounter_H
+#define TIMECounter_H
 
+#include "MCUType.h"
 #include "os.h"
+#include "FRDM_MCXN947ClkCfg.h"
+#include "FRDM_MCXN947_GPIO.h"
+#include "CsOS_SW.h"
+#include "BasicIO.h"
+#include "app_cfg.h"
 
-typedef enum {COUNT, HOLD, CLEAR} TC_TIMER_MODE_T;
+// Function Prototypes
+void TCCounterInit(void);
+typedef enum { COUNT, HOLD, CLEAR } TC_TIMER_MODE_T;
+void TCCountCtrl(TC_TIMER_MODE_T mode);
+INT32U TCCountPend(OS_TICK tout, OS_ERR *os_err);
 
-void TCCounterInit(void);              // Initialize the counter and interrupt
-INT32U TCCountPend(OS_TICK tout, OS_ERR *os_err);  // Synchronous buffer to signal count changes
-void TCCounterCtrl(TC_TIMER_MODE_T mode);  // Control the counter (start/stop/clear)
 
-#endif /* TIMECOUNTER_H */
+#endif // TIMECounter_H
+
