@@ -14,6 +14,7 @@ void TCCounterInit(void);
 typedef enum { COUNT, HOLD, CLEAR } TC_TIMER_MODE_T;
 void TCCountCtrl(TC_TIMER_MODE_T mode);
 INT32U TCCountPend(OS_TICK tout, OS_ERR *os_err);
+void LPTMR0_IRQHandler(void);
 
 
 #endif // TIMECounter_H
