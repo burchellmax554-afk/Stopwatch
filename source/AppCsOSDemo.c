@@ -16,6 +16,7 @@
 #include "CsOS_SW.h"
 #include "BasicIO.h"
 #include "app_cfg.h"
+#include "TimeCounter.h"
 
 
 /*****************************************************************************************
@@ -100,6 +101,7 @@ static void appStartTask(void *p_arg) {
     SwInit();
 
 
+
     OSTaskCreate(&appTaskTimerOutTCB,                  /* Create Task TimerOut                    */
                 "App Task TimerOut",
                 appTaskTimerOut,
@@ -141,13 +143,12 @@ static void appStartTask(void *p_arg) {
 *****************************************************************************************/
 static void appTaskTimerOut(void *p_arg){
 
-    INT8U timcntr = 0;        /* Counter for hundredths of a second */
-    INT8U hundreth_s = 0;
-    INT8U tenth_s = 0;
-    INT8U s = 0;
-    INT8U ten_s = 0;
-    INT8U m = 0;
-    INT8U ten_m = 0;
+    INT32U hundreth_s = 0;
+    INT32U tenth_s = 0;
+    INT32U s = 0;
+    INT32U ten_s = 0;
+    INT32U m = 0;
+    INT32U ten_m = 0;
 
     OS_ERR os_err;
     (void)p_arg;
@@ -155,46 +156,20 @@ static void appTaskTimerOut(void *p_arg){
     while(1) {
 
         DB1_TURN_OFF();                         /* Turn off debug bit while waiting */
-        OSTimeDly(10, OS_OPT_TIME_PERIODIC, &os_err);     /* Task period = 10ms */
+        INT32U timer_val = TCCountPend(0, &os_err);  // Wait for the counter and get the value
         assert(os_err == OS_ERR_NONE);
         DB1_TURN_ON();                          /* Turn on debug bit while ready/running*/
 
-        timcntr++;
-        hundreth_s = timcntr;  /* Update hundredths of a second counter */
+        ten_m=timer_val/60000;
+        m=(timer_val%60000)/6000;
+        ten_s=(m%6000)/1000;
+        s=(ten_s%1000)/100;
+        tenth_s=(s%100)/10;
+        hundreth_s=(tenth_s%10);
 
-        /* Update counter variables based on current value of timcntr */
-        if (hundreth_s == 10) {
-            tenth_s++;
-            timcntr = 0; // Reset for the next 10 hundredths
-        }
-
-        if (tenth_s == 10) {
-            s++;
-            tenth_s = 0;
-        }
-        if (s == 10) {
-            ten_s++;
-            s = 0;
-        }
-        if (ten_s == 6) {
-            m++;
-            ten_s = 0;
-        }
-        if (m == 10) {
-            ten_m++;
-            m = 0;
-        }
-
-        /* Once 10 minutes has passed, print a message */
-        if (ten_m == 6) {
+        if (ten_m == 9 && m == 9 && ten_s == 5 && s == 9 && tenth_s == 9 && hundreth_s == 9) {
             BIOPutStrg("Timer limit reached\n");
-            timcntr = 0; // Reset counter
-            hundreth_s = 0;
-            tenth_s = 0;
-            s = 0;
-            ten_s = 0;
-            m = 0;
-            ten_m = 0;
+            timer_val=0; // Reset timer
         }
 
         char time_str[2];  // Buffer to store the single char + null terminator

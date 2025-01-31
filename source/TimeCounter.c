@@ -21,6 +21,7 @@ void TCCounterInit(void) {
 	assert (os_err == OS_ERR_NONE);
 	SYSCON->CLOCK_CTRL |= SYSCON_CLOCK_CTRL_CLKIN_ENA_FM_USBH_LPT(1); //System clock enable
 
+	LPTMR0->CSR = LPTMR_CSR_TEN(0); // Disable timer
 	LPTMR0->PSR = LPTMR_PSR_PCS(3)|LPTMR_PSR_PBYP(1); // Bypass prescaler
 	LPTMR0->CMR |= LPT_CMR_COMPARE(239999); // Set the compare value
 	LPTMR0->CSR = LPTMR_CSR_TCF(1); // Clear flag and register
@@ -40,7 +41,6 @@ void TCCountCtrl(TC_TIMER_MODE_T mode) {
     if (mode==CLEAR){
     	LPTMR0->CSR &= ~(LPTMR_CSR_TEN(1)); // Disable the timer
     	tcCntBuffer.counter = 0;
-
     }
 
     else if (mode==COUNT){
@@ -48,6 +48,12 @@ void TCCountCtrl(TC_TIMER_MODE_T mode) {
     }
     else if (mode==HOLD){
     	LPTMR0->CSR &= ~(LPTMR_CSR_TEN(1)); // Disable the timer
+    }
+    else{
+    	BIOPutStrg("Something is WAY off"); // This should never be reached
+    	while(1){
+    		// Trap program from doing anything else
+    	}
     }
 }
 
