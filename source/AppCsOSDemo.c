@@ -143,12 +143,12 @@ static void appStartTask(void *p_arg) {
 *****************************************************************************************/
 static void appTaskTimerOut(void *p_arg){
 
-    INT32U hundreth_s = 0;
-    INT32U tenth_s = 0;
-    INT32U s = 0;
-    INT32U ten_s = 0;
-    INT32U m = 0;
-    INT32U ten_m = 0;
+    INT8U hundreth_s = 0;
+    INT8U tenth_s = 0;
+    INT8U s = 0;
+    INT8U ten_s = 0;
+    INT8U m = 0;
+    INT8U ten_m = 0;
 
     OS_ERR os_err;
     (void)p_arg;
@@ -232,5 +232,6 @@ static void appTaskTimerControl(void *p_arg){
         DB2_TURN_ON();                          /* Turn on debug bit while ready/running*/
     }
 }
+
 
 
