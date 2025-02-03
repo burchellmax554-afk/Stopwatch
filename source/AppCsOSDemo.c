@@ -99,6 +99,7 @@ static void appStartTask(void *p_arg) {
     GpioLEDREDInit();
     GpioDBugBitsInit();
     SwInit();
+    TCCounterInit();
 
 
 
@@ -143,67 +144,25 @@ static void appStartTask(void *p_arg) {
 *****************************************************************************************/
 static void appTaskTimerOut(void *p_arg){
 
-    INT8U hundreth_s = 0;
-    INT8U tenth_s = 0;
-    INT8U s = 0;
-    INT8U ten_s = 0;
-    INT8U m = 0;
-    INT8U ten_m = 0;
-
     OS_ERR os_err;
     (void)p_arg;
 
     while(1) {
 
-        DB1_TURN_OFF();                         /* Turn off debug bit while waiting */
+        DB2_TURN_OFF();                         /* Turn off debug bit while waiting */
         INT32U timer_val = TCCountPend(0, &os_err);  // Wait for the counter and get the value
         assert(os_err == OS_ERR_NONE);
-        DB1_TURN_ON();                          /* Turn on debug bit while ready/running*/
+        DB2_TURN_ON();                          /* Turn on debug bit while ready/running*/
 
-        ten_m=timer_val/60000;
-        m=(timer_val%60000)/6000;
-        ten_s=(m%6000)/1000;
-        s=(ten_s%1000)/100;
-        tenth_s=(s%100)/10;
-        hundreth_s=(tenth_s%10);
+        INT32U min = timer_val / 6000;
+        INT32U sec = (timer_val / 100) % 60;
+        INT32U ms = timer_val % 100;
 
-        if (ten_m == 9 && m == 9 && ten_s == 5 && s == 9 && tenth_s == 9 && hundreth_s == 9) {
-            BIOPutStrg("Timer limit reached\n");
-            timer_val=0; // Reset timer
-        }
-
-        char time_str[2];  // Buffer to store the single char + null terminator
-
-        time_str[0] = ten_m + '0';  // Convert 'ten_m' to a character
-        time_str[1] = '\0';  // Null-terminate the string
-        BIOPutStrg(time_str);  // Print the string
-
-        time_str[0] = m + '0';  // Convert 'm' to a character
-        time_str[1] = '\0';  // Null-terminate the string
-        BIOPutStrg(time_str);  // Print the string
-
+        BIOOutDecWord (min, 2, BIO_OD_MODE_LZ);
         BIOPutStrg(":");
-
-        time_str[0] = ten_s + '0';  // Convert 'ten_s' to a character
-        time_str[1] = '\0';  // Null-terminate the string
-        BIOPutStrg(time_str);
-
-        time_str[0] = s + '0';  // Convert 's' to a character
-        time_str[1] = '\0';  // Null-terminate the string
-        BIOPutStrg(time_str);
-
+        BIOOutDecWord (sec, 2, BIO_OD_MODE_LZ);
         BIOPutStrg(".");
-
-        // Example for 'tenth_s' and 'hundreth_s':
-        time_str[0] = tenth_s + '0';  // Convert 'tenth_s' to a character
-        time_str[1] = '\0';  // Null-terminate the string
-        BIOPutStrg(time_str);
-
-        time_str[0] = hundreth_s + '0';  // Convert 'hundreth_s' to a character
-        time_str[1] = '\0';  // Null-terminate the string
-        BIOPutStrg(time_str);
-
-        BIOOutCRLF();  // Line break
+        BIOOutDecWord (ms, 2, BIO_OD_MODE_LZ);
 
     }
 }
@@ -232,6 +191,7 @@ static void appTaskTimerControl(void *p_arg){
         DB2_TURN_ON();                          /* Turn on debug bit while ready/running*/
     }
 }
+
 
 
 

@@ -11,10 +11,10 @@ typedef struct {
 
 static TC_CNT_BUFFER_T tcCntBuffer;  // Global counter buffer
 
-void TCCounterInit(void) {
+void TCCounterInit(void) { // I know from test everything is intitallized
 	OS_ERR os_err;
 
-	OSSemCreate(&(tcCntBuffer.flag), "Flag Semaphore", 0, &os_err);
+	OSSemCreate(&(tcCntBuffer.flag), "Time Counter Semaphore", 0, &os_err);
 	assert (os_err == OS_ERR_NONE);
 
 	SYSCON->CLOCK_CTRL |= SYSCON_CLOCK_CTRL_CLKIN_ENA_FM_USBH_LPT(1); //System clock enable
@@ -30,8 +30,9 @@ void TCCounterInit(void) {
 
 INT32U TCCountPend(OS_TICK tout, OS_ERR *os_err) {
 	OSSemPend(&(tcCntBuffer.flag), tout, OS_OPT_PEND_BLOCKING, (CPU_TS *)0, os_err);
-	assert (os_err == OS_ERR_NONE);
+	assert (*os_err == OS_ERR_NONE);
 	return (tcCntBuffer.counter);
+
 }
 
 void TCCountCtrl(TC_TIMER_MODE_T mode) {
