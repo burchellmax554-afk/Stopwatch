@@ -48,6 +48,11 @@ static void  appTaskTimerControl(void *p_arg);
 static CPU_TS cycCnt;
 static CPU_TS cycCntDiff;
 
+// Mode Switch Stuff
+static OS_MUTEX appLapReqKey;
+static INT32U prevLapTime = 0;
+static TC_TIMER_MODE_T mode = CLEAR;
+
 /*****************************************************************************************
 * main()
 *****************************************************************************************/
@@ -101,6 +106,8 @@ static void appStartTask(void *p_arg) {
     SwInit();
     TCCounterInit();
 
+    OSMutexCreate(&appLapReqKey, "Lap Request Mutex", &os_err); // Mutex creation
+    assert(os_err == OS_ERR_NONE);  // Ensure that mutex is created without errors
 
 
     OSTaskCreate(&appTaskTimerOutTCB,                  /* Create Task TimerOut                    */
@@ -140,36 +147,64 @@ static void appStartTask(void *p_arg) {
 /*****************************************************************************************
 * TASK #1
 * Renamed to appTaskTimerOut
-* Uses OSTimeDelay to output the counter value every 10ms.
+* Outputs a value to the timer based on its mode
 *****************************************************************************************/
 static void appTaskTimerOut(void *p_arg){
-
+	INT32U timer_val = 0;
     OS_ERR os_err;
     (void)p_arg;
+    BIOPutStrg("00:00.00");
+
 
     while(1) {
 
         DB2_TURN_OFF();                         /* Turn off debug bit while waiting */
-        INT32U timer_val = TCCountPend(0, &os_err);  // Wait for the counter and get the value
+        timer_val = TCCountPend(0, &os_err);  // Wait for the counter and get the value
         assert(os_err == OS_ERR_NONE);
         DB2_TURN_ON();                          /* Turn on debug bit while ready/running*/
+
+        OSMutexPend(&appLapReqKey, 0, OS_OPT_PEND_BLOCKING, (CPU_TS *)0, &os_err);
+        assert(os_err == OS_ERR_NONE);
 
         INT32U min = timer_val / 6000;
         INT32U sec = (timer_val / 100) % 60;
         INT32U ms = timer_val % 100;
 
-        BIOOutDecWord (min, 2, BIO_OD_MODE_LZ);
-        BIOPutStrg(":");
-        BIOOutDecWord (sec, 2, BIO_OD_MODE_LZ);
-        BIOPutStrg(".");
-        BIOOutDecWord (ms, 2, BIO_OD_MODE_LZ);
+        if (prevLapTime > 0){
+        	BIOPutStrg("\rLatest lap time: ");
+        	BIOOutDecWord (prevLapTime / 6000, 2, BIO_OD_MODE_LZ);
+        	BIOPutStrg(":");
+        	BIOOutDecWord ((prevLapTime / 100) % 60, 2, BIO_OD_MODE_LZ);
+        	BIOPutStrg(".");
+        	BIOOutDecWord (prevLapTime % 100, 2, BIO_OD_MODE_LZ);
+        }
+        if(mode == CLEAR){
+        	BIOPutStrg("\r\n");
+        	BIOPutStrg("00:00.00");
+        }else{
+        	BIOPutStrg("\r\n"); // Avoid overwriting lap time
+        	BIOOutDecWord (min, 2, BIO_OD_MODE_LZ);
+        	BIOPutStrg(":");
+        	BIOOutDecWord (sec, 2, BIO_OD_MODE_LZ);
+        	BIOPutStrg(".");
+        	BIOOutDecWord (ms, 2, BIO_OD_MODE_LZ);
+        }
+        OSMutexPost(&appLapReqKey, OS_OPT_POST_NONE, &os_err);
+        assert(os_err == OS_ERR_NONE);
 
+        if (min == 99 && sec == 59 && ms == 99){
+        	BIOPutStrg("\r\nTimer Limit Reached"); // Avoid overwriting lap time
+        	while (1){
+        		// Do nothing, just stop anything else from happening
+        	}
+        }
     }
 }
 
 /*****************************************************************************************
 * TASK #2
 * Renamed to appTaskTimerControl
+* Deals with mode switching
 *****************************************************************************************/
 static void appTaskTimerControl(void *p_arg){
 
@@ -191,6 +226,10 @@ static void appTaskTimerControl(void *p_arg){
         DB2_TURN_ON();                          /* Turn on debug bit while ready/running*/
     }
 }
+
+
+
+
 
 
 
