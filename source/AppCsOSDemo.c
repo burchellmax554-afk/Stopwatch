@@ -145,47 +145,57 @@ static void appStartTask(void *p_arg) {
 static void appTaskTimerOut(void *p_arg){
 	INT32U timer_val = 0;
     OS_ERR os_err;
+    INT32U appLapReq = 0;
+    INT32U appLapReqCopy = 0;
     (void)p_arg;
-    BIOPutStrg("00:00.00");
+
+    BIOPutStrg("\r00:00.00");
 
 
     while(1) {
 
-        DB2_TURN_OFF();                         /* Turn off debug bit while waiting */
+        DB2_TURN_ON();                         /* Turn off debug bit while waiting */
         timer_val = TCCountPend(0, &os_err);  // Wait for the counter and get the value
         assert(os_err == OS_ERR_NONE);
-        DB2_TURN_ON();                          /* Turn on debug bit while ready/running*/
+        DB2_TURN_OFF();                          /* Turn on debug bit while ready/running*/
 
         OSMutexPend(&appLapReqKey, 0, OS_OPT_PEND_BLOCKING, (CPU_TS *)0, &os_err);
+        assert(os_err == OS_ERR_NONE);
+
+        appLapReqCopy = appLapReq;
+        appLapReq = 0;
+
+        OSMutexPost(&appLapReqKey, OS_OPT_POST_NONE, &os_err);
         assert(os_err == OS_ERR_NONE);
 
         INT32U min = timer_val / 6000;
         INT32U sec = (timer_val / 100) % 60;
         INT32U ms = timer_val % 100;
 
-        if (prevLapTime > 0){
-        	BIOPutStrg("\rLatest lap time: ");
-        	BIOOutDecWord (prevLapTime / 6000, 2, BIO_OD_MODE_LZ);
+        if (appLapReqCopy > 0){
+        	BIOPutStrg("\rLap time: ");
+        	BIOOutDecWord (appLapReqCopy / 6000, 2, BIO_OD_MODE_LZ);
         	BIOPutStrg(":");
-        	BIOOutDecWord ((prevLapTime / 100) % 60, 2, BIO_OD_MODE_LZ);
+        	BIOOutDecWord ((appLapReqCopy / 100) % 60, 2, BIO_OD_MODE_LZ);
         	BIOPutStrg(".");
-        	BIOOutDecWord (prevLapTime % 100, 2, BIO_OD_MODE_LZ);
-        	prevLapTime = 0; //Reset lap time
-        }
-        if(mode == CLEAR){
+        	BIOOutDecWord (appLapReqCopy % 100, 2, BIO_OD_MODE_LZ);
+        	appLapReqCopy = 0; //Reset lap time
         	BIOPutStrg("\r\n");
+        }else{
+        	//Shouldn't ever reach
+        }
+
+        BIOPutStrg("\r");
+
+        if(mode == CLEAR){
         	BIOPutStrg("00:00.00");
         }else{
-        	BIOPutStrg("\r\n"); // Avoid overwriting lap time
         	BIOOutDecWord (min, 2, BIO_OD_MODE_LZ);
         	BIOPutStrg(":");
         	BIOOutDecWord (sec, 2, BIO_OD_MODE_LZ);
         	BIOPutStrg(".");
         	BIOOutDecWord (ms, 2, BIO_OD_MODE_LZ);
         }
-        OSMutexPost(&appLapReqKey, OS_OPT_POST_NONE, &os_err);
-        assert(os_err == OS_ERR_NONE);
-
         if (min == 99 && sec == 59 && ms == 99){
         	BIOPutStrg("\r\nTimer Limit Reached"); // Avoid overwriting lap time
         	while (1){
