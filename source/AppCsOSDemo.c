@@ -41,12 +41,6 @@ static void  appStartTask(void *p_arg);
 static void  appTaskTimerOut(void *p_arg);
 static void  appTaskTimerControl(void *p_arg);
 
-/*****************************************************************************************
-* Variables used for timestamp analysis. Made global for the Global Variable view in
-* MCUX. Can be removed if you are not using these for debugging.
-*****************************************************************************************/
-static CPU_TS cycCnt;
-static CPU_TS cycCntDiff;
 
 // Mode Switch Stuff
 static OS_MUTEX appLapReqKey;
@@ -57,7 +51,6 @@ static TC_TIMER_MODE_T mode = CLEAR;
 * main()
 *****************************************************************************************/
 void main(void) {
-
     OS_ERR  os_err;
 
     FRDM_MCXN947InitBootClock();
@@ -177,6 +170,7 @@ static void appTaskTimerOut(void *p_arg){
         	BIOOutDecWord ((prevLapTime / 100) % 60, 2, BIO_OD_MODE_LZ);
         	BIOPutStrg(".");
         	BIOOutDecWord (prevLapTime % 100, 2, BIO_OD_MODE_LZ);
+        	prevLapTime = 0; //Reset lap time
         }
         if(mode == CLEAR){
         	BIOPutStrg("\r\n");
@@ -207,30 +201,53 @@ static void appTaskTimerOut(void *p_arg){
 * Deals with mode switching
 *****************************************************************************************/
 static void appTaskTimerControl(void *p_arg){
-
     OS_ERR os_err;
-
+    INT32U sw_in = 0;
+    INT32U appLapReqCopy = 0;
+    INT32U appLapReq = 0;
     (void)p_arg;
 
-    while(1) {                                  /* wait for TaskTimerOut to signal semaphore  */
+    TCCountCtrl(CLEAR); // Default to clear mode
 
-        DB2_TURN_OFF();                         /* Turn off debug bit while waiting     */
-        OSTaskSemPend(0,                        /* No timeout                           */
-                      OS_OPT_PEND_BLOCKING,     /* Block until posted                   */
-                      &cycCnt,                  /* timestamp destination. Make NULL pointer if not using timestamp */
-                      &os_err);
+    while(1) {
+        DB3_TURN_OFF();                          /* Turn off debug bit while waiting     */
+        sw_in = SwPend(0, &os_err);
         assert(os_err == OS_ERR_NONE);
+        DB3_TURN_ON();                           /* Turn on debug bit while ready/running*/
 
-        //calculate the task switch time using timestamp. Remove if not using timestamps.
-        cycCntDiff = CPU_TS32_to_uSec(OS_TS_GET() - cycCnt); //confirmed by measurement
-        DB2_TURN_ON();                          /* Turn on debug bit while ready/running*/
+        /* Handle switch presses: */
+        if (GPIO_PIN(SW2_BIT) & sw_in) {       /* SW2 for Mode Switching */
+            switch(mode) {
+                case CLEAR:
+                    mode = COUNT;            /* Switch to COUNT mode */
+                    break;
+                case COUNT:
+                    mode = HOLD;            /* Switch to HOLD mode */
+                    break;
+                case HOLD:
+                    mode = CLEAR;           /* Switch to CLEAR mode */
+                    TCCountCtrl(CLEAR);      /* Start counting */
+                    BIOPutStrg("\r00:00.00");
+                    break;
+                default:
+                    BIOPutStrg("Invalid Mode!");
+                    while (1){
+                    	// Shouldn't ever reach here, but good for debugging
+                    }
+            }
+            TCCountCtrl(mode);      /* Start counting */
+        }
+        if ((mode == COUNT) && (GPIO_PIN(SW3_BIT) & sw_in )) {/* SW3 for Lap Time Recording */
+        	OSMutexPend(&appLapReqKey, 0, OS_OPT_PEND_BLOCKING, (CPU_TS *)0, &os_err);
+        	assert(os_err == OS_ERR_NONE);
+
+        	appLapReqCopy = TCCountPend(0, &os_err);
+        	assert(os_err == OS_ERR_NONE);
+
+        	appLapReq = appLapReqCopy;
+
+            OSMutexPost(&appLapReqKey, OS_OPT_POST_NONE, &os_err);
+        	assert(os_err == OS_ERR_NONE);
+        	}
+        }
     }
-}
-
-
-
-
-
-
-
-
