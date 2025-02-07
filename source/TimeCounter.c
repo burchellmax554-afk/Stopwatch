@@ -57,12 +57,12 @@ void TCCountCtrl(TC_TIMER_MODE_T mode) {
 void LPTMR0_IRQHandler(){
 	OS_ERR os_err;
 	OSIntEnter();
-	DB1_TURN_ON();
+	DB1_TURN_OFF();
 	LPTMR0->CSR |= LPTMR_CSR_TCF(1);
 	tcCntBuffer.counter++;
 	OSSemPost(&(tcCntBuffer.flag), OS_OPT_POST_1, &os_err);
 	assert (os_err == OS_ERR_NONE);
-	DB1_TURN_OFF();
+	DB1_TURN_ON();
 	OSIntExit();
 }
 

@@ -44,9 +44,8 @@ static void  appTaskTimerControl(void *p_arg);
 
 // Mode Switch Stuff
 static OS_MUTEX appLapReqKey;
-static INT32U prevLapTime = 0;
 static TC_TIMER_MODE_T mode = CLEAR;
-
+INT32U appLapReq;
 /*****************************************************************************************
 * main()
 *****************************************************************************************/
@@ -145,7 +144,6 @@ static void appStartTask(void *p_arg) {
 static void appTaskTimerOut(void *p_arg){
 	INT32U timer_val = 0;
     OS_ERR os_err;
-    INT32U appLapReq = 0;
     INT32U appLapReqCopy = 0;
     (void)p_arg;
 
@@ -214,16 +212,18 @@ static void appTaskTimerControl(void *p_arg){
     OS_ERR os_err;
     INT32U sw_in = 0;
     INT32U appLapReqCopy = 0;
-    INT32U appLapReq = 0;
     (void)p_arg;
 
     TCCountCtrl(CLEAR); // Default to clear mode
 
     while(1) {
         DB3_TURN_OFF();                          /* Turn off debug bit while waiting     */
+        DB0_TURN_OFF(); // Turn off debug bit 0
         sw_in = SwPend(0, &os_err);
         assert(os_err == OS_ERR_NONE);
         DB3_TURN_ON();                           /* Turn on debug bit while ready/running*/
+        DB0_TURN_ON(); // Turn on debug bit 0
+
 
         /* Handle switch presses: */
         if (GPIO_PIN(SW2_BIT) & sw_in) {       /* SW2 for Mode Switching */
