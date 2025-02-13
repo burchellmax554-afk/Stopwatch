@@ -1,10 +1,17 @@
+/*****************************************************************************************
+* 10/06/2024, Max Burchell
+* This file is secondary, acting primarily as a way to control the timer. In addition, mode
+* switches are mostly done here, in order to toggle the timer accordingly.
+*****************************************************************************************/
 #include "TimeCounter.h"  /* <<< Added missing header */
 #include "MCUType.h"
 #include "os.h"
 #include "FRDM_MCXN947_GPIO.h"
 #include "BasicIO.h"
 
-/* Type definition for Time Counter Buffer */
+/*****************************************************************************************
+* Defines a struct that handles elements of the timer
+*****************************************************************************************/
 typedef struct {
     INT32U counter;
     OS_SEM flag;
@@ -12,7 +19,11 @@ typedef struct {
 
 static TC_CNT_BUFFER_T tcCntBuffer;  /* Global counter buffer */
 
-/* Initialize Time Counter */
+
+/*****************************************************************************************
+* Initiallization
+* This task sets up the clock to begin counting
+*****************************************************************************************/
 void TCCounterInit(void) { /* <<< Removed testing commentary */
 	OS_ERR os_err;
 
@@ -29,15 +40,19 @@ void TCCounterInit(void) { /* <<< Removed testing commentary */
 	LPTMR0->CSR |= LPTMR_CSR_TEN(1); /* Enable the timer */
 	LPTMR0->CSR |= LPTMR_CSR_TIE(1); /* Enable interrupt on timer compare match */
 }
-
-/* Pend time counter */
+/*****************************************************************************************
+* Pend time counter
+*****************************************************************************************/
 INT32U TCCountPend(OS_TICK tout, OS_ERR *os_err) { /* <<< Added missing header */
 	OSSemPend(&(tcCntBuffer.flag), tout, OS_OPT_PEND_BLOCKING, (CPU_TS *)0, os_err);
 	assert (*os_err == OS_ERR_NONE);
 	return (tcCntBuffer.counter);
 }
 
-/* Control time counter */
+/*****************************************************************************************
+* Count Control function
+* This funtion switches between modes upon getting called, as changes the counter accordingly
+*****************************************************************************************/
 void TCCountCtrl(TC_TIMER_MODE_T mode) { /* <<< Added missing header */
     if (mode == CLEAR) {
     	LPTMR0->CSR &= ~LPTMR_CSR_TIE(1); /* Disable the timer */
@@ -54,7 +69,10 @@ void TCCountCtrl(TC_TIMER_MODE_T mode) { /* <<< Added missing header */
     }
 }
 
-/* Interrupt handler for LPTMR0 */
+/*****************************************************************************************
+* LPTMR0 Handler
+* This function handles the compare flag
+*****************************************************************************************/
 void LPTMR0_IRQHandler(void) { /* <<< Added missing header */
 	OS_ERR os_err;
 	OSIntEnter();

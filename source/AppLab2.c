@@ -24,6 +24,13 @@
 #include "TimeCounter.h"             /* Timer counter functions */
 
 /*****************************************************************************************
+* <<< New definitions to better fit with lab 2
+*****************************************************************************************/
+#define APP_CFG_TASK_TIMER_OUT_STK_SIZE APP_CFG_TASK1_STK_SIZE /*Define variable names to better match lab2 over lab 1*/
+#define APP_CFG_TASK_TIMER_CTRL_STK_SIZE APP_CFG_TASK3_STK_SIZE /*Define variable names to better match lab 2 over lab 1*/
+#define APP_CFG_TASK_TIMER_OUT_PRIO APP_CFG_TASK1_PRIO /*Define variable names to better match lab 2 over lab 1*/
+#define APP_CFG_TASK_TIMER_CTRL_PRIO APP_CFG_TASK3_PRIO /*Define variable names to better match lab 2 over lab 1*/
+/*****************************************************************************************
 * Allocate task control blocks for different tasks.
 *****************************************************************************************/
 static OS_TCB appTaskStartTCB;           /* Task Control Block for the start task */
@@ -33,10 +40,6 @@ static OS_TCB appTaskTimerControlTCB;    /* Task Control Block for timer control
 /*****************************************************************************************
 * Allocate stack space for each task.
 *****************************************************************************************/
-#define APP_CFG_TASK_TIMER_OUT_STK_SIZE APP_CFG_TASK1_STK_SIZE /*Define variable names to better match lab2 over lab 1*/
-#define APP_CFG_TASK_TIMER_CTRL_STK_SIZE APP_CFG_TASK3_STK_SIZE /*Define variable names to better match lab 2 over lab 1*/
-#define APP_CFG_TASK_TIMER_OUT_PRIO APP_CFG_TASK1_PRIO /*Define variable names to better match lab 2 over lab 1*/
-#define APP_CFG_TASK_TIMER_CTRL_PRIO APP_CFG_TASK3_PRIO /*Define variable names to better match lab 2 over lab 1*/
 static CPU_STK appTaskStartStk[APP_CFG_TASK_START_STK_SIZE];        /* <<< Stack for start task with better name */
 static CPU_STK appTaskTimerOutStk[APP_CFG_TASK_TIMER_OUT_STK_SIZE]; /* <<< Stack for timer output task with better name*/
 static CPU_STK appTaskTimerControlStk[APP_CFG_TASK_TIMER_CTRL_STK_SIZE]; /* <<< Stack for timer control task with better name*/
