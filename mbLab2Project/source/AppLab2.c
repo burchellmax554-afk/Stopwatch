@@ -218,7 +218,7 @@ static void appTaskTimerOut(void *p_arg) {
             BIOOutDecWord(ms, 2, BIO_OD_MODE_LZ);
         }
 
-        /* Removed the timer limit functionality */
+        /* <<< Removed the timer limit functionality */
     }
 }
 
@@ -238,6 +238,7 @@ static void appTaskTimerControl(void *p_arg) {
 
     while(1) {
         DB3_TURN_OFF();  /* Turn off debug bit 3 */
+        /* <<< Removed DB0 functions here*/
         sw_in = SwPend(0, &os_err);  /* Wait for switch input */
         assert(os_err == OS_ERR_NONE);
         DB3_TURN_ON();  /* Turn on debug bit 3 */
@@ -258,7 +259,7 @@ static void appTaskTimerControl(void *p_arg) {
                     break;
                 default:
                     BIOPutStrg("Invalid Mode!");
-                    break;
+                    break; /* <<< No more while loop here */
             }
             TCCountCtrl(mode);  /* Start or stop counting based on the current mode */
         }
