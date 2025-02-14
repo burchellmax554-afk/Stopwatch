@@ -9,7 +9,7 @@
 * 10/06/2024, Max Burchell
 *
 * * //<<< Changed name to AppLab2
-* //<<< git repo does not have folder for mbLab2Project -1rel
+* //<<< git repo now has folder mbLab2Project 
 *
 *****************************************************************************************/
 
