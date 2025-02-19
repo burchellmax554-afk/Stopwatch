@@ -1,0 +1,8 @@
+../CsOS/Cs-OS3/os_q.c:77:7:OSQCreate	32	static
+../CsOS/Cs-OS3/os_q.c:189:7:OSQCreateExt	32	static
+../CsOS/Cs-OS3/os_q.c:313:13:OSQDel	48	static
+../CsOS/Cs-OS3/os_q.c:455:13:OSQFlush	24	static
+../CsOS/Cs-OS3/os_q.c:561:8:OSQPend	32	static
+../CsOS/Cs-OS3/os_q.c:789:13:OSQPendAbort	48	static
+../CsOS/Cs-OS3/os_q.c:935:7:OSQPost	56	static
+../CsOS/Cs-OS3/os_q.c:1068:7:OS_QClr	16	static

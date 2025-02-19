@@ -1,0 +1,9 @@
+../CsOS/Cs-CFG/os_app_hooks.c:56:7:App_OS_SetAllHooks	16	static
+../CsOS/Cs-CFG/os_app_hooks.c:97:7:App_OS_ClrAllHooks	16	static
+../CsOS/Cs-CFG/os_app_hooks.c:138:7:App_OS_IdleTaskHook	4	static
+../CsOS/Cs-CFG/os_app_hooks.c:175:7:App_OS_StatTaskHook	4	static
+../CsOS/Cs-CFG/os_app_hooks.c:193:7:App_OS_TaskCreateHook	16	static
+../CsOS/Cs-CFG/os_app_hooks.c:211:7:App_OS_TaskDelHook	16	static
+../CsOS/Cs-CFG/os_app_hooks.c:230:7:App_OS_TaskReturnHook	16	static
+../CsOS/Cs-CFG/os_app_hooks.c:252:7:App_OS_TaskSwHook	4	static
+../CsOS/Cs-CFG/os_app_hooks.c:270:7:App_OS_TimeTickHook	4	static

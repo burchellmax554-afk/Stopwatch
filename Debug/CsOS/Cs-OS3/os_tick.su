@@ -1,0 +1,6 @@
+../CsOS/Cs-OS3/os_tick.c:72:7:OS_TickInit	16	static
+../CsOS/Cs-OS3/os_tick.c:106:7:OS_TickUpdate	24	static
+../CsOS/Cs-OS3/os_tick.c:169:14:OS_TickListInsert	48	static
+../CsOS/Cs-OS3/os_tick.c:309:7:OS_TickListInsertDly	40	static
+../CsOS/Cs-OS3/os_tick.c:386:7:OS_TickListRemove	32	static
+../CsOS/Cs-OS3/os_tick.c:468:15:OS_TickListUpdate	32	static

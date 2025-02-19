@@ -1,0 +1,6 @@
+/Users/maxburrchell/Library/CloudStorage/OneDrive-WesternWashingtonUniversity/EECE444/mbLab2Repo/mbLab2Project/CMSIS/core_cm33.h:2378:22:__NVIC_EnableIRQ	16	static
+/Users/maxburrchell/Library/CloudStorage/OneDrive-WesternWashingtonUniversity/EECE444/mbLab2Repo/mbLab2Project/CMSIS/core_cm33.h:2469:22:__NVIC_ClearPendingIRQ	16	static
+../source/TimeCounter.c:27:6:TCCounterInit	16	static
+../source/TimeCounter.c:46:8:TCCountPend	24	static
+../source/TimeCounter.c:56:6:TCCountCtrl	16	static
+../source/TimeCounter.c:76:6:LPTMR0_IRQHandler	16	static

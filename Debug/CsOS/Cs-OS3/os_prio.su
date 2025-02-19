@@ -1,0 +1,4 @@
+../CsOS/Cs-OS3/os_prio.c:60:7:OS_PrioInit	16	static
+../CsOS/Cs-OS3/os_prio.c:85:10:OS_PrioGetHighest	8	static
+../CsOS/Cs-OS3/os_prio.c:130:7:OS_PrioInsert	16	static
+../CsOS/Cs-OS3/os_prio.c:168:7:OS_PrioRemove	16	static

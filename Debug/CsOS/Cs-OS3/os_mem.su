@@ -1,0 +1,4 @@
+../CsOS/Cs-OS3/os_mem.c:84:7:OSMemCreate	48	static
+../CsOS/Cs-OS3/os_mem.c:215:8:OSMemGet	24	static
+../CsOS/Cs-OS3/os_mem.c:294:7:OSMemPut	32	static
+../CsOS/Cs-OS3/os_mem.c:397:7:OS_MemInit	16	static

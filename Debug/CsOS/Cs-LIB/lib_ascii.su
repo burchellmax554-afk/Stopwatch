@@ -1,0 +1,16 @@
+../CsOS/Cs-LIB/lib_ascii.c:157:14:ASCII_IsAlpha	24	static
+../CsOS/Cs-LIB/lib_ascii.c:187:14:ASCII_IsAlphaNum	24	static
+../CsOS/Cs-LIB/lib_ascii.c:217:14:ASCII_IsLower	24	static
+../CsOS/Cs-LIB/lib_ascii.c:247:14:ASCII_IsUpper	24	static
+../CsOS/Cs-LIB/lib_ascii.c:277:14:ASCII_IsDig	24	static
+../CsOS/Cs-LIB/lib_ascii.c:306:14:ASCII_IsDigOct	24	static
+../CsOS/Cs-LIB/lib_ascii.c:336:14:ASCII_IsDigHex	24	static
+../CsOS/Cs-LIB/lib_ascii.c:369:14:ASCII_IsBlank	24	static
+../CsOS/Cs-LIB/lib_ascii.c:403:14:ASCII_IsSpace	24	static
+../CsOS/Cs-LIB/lib_ascii.c:437:14:ASCII_IsPrint	24	static
+../CsOS/Cs-LIB/lib_ascii.c:471:14:ASCII_IsGraph	24	static
+../CsOS/Cs-LIB/lib_ascii.c:501:14:ASCII_IsPunct	24	static
+../CsOS/Cs-LIB/lib_ascii.c:535:14:ASCII_IsCtrl	24	static
+../CsOS/Cs-LIB/lib_ascii.c:573:11:ASCII_ToLower	24	static
+../CsOS/Cs-LIB/lib_ascii.c:611:11:ASCII_ToUpper	24	static
+../CsOS/Cs-LIB/lib_ascii.c:642:14:ASCII_Cmp	24	static

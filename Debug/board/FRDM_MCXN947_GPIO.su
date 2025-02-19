@@ -1,0 +1,6 @@
+../board/FRDM_MCXN947_GPIO.c:32:6:GpioSw3Init	16	static
+../board/FRDM_MCXN947_GPIO.c:60:6:GpioSw2Init	16	static
+../board/FRDM_MCXN947_GPIO.c:73:6:GpioLEDREDInit	4	static
+../board/FRDM_MCXN947_GPIO.c:82:6:GpioLEDGREENInit	4	static
+../board/FRDM_MCXN947_GPIO.c:90:6:GpioLEDBLUEInit	4	static
+../board/FRDM_MCXN947_GPIO.c:98:6:GpioDBugBitsInit	4	static

@@ -1,0 +1,4 @@
+../CsOS/Cs-OS3/os_stat.c:64:7:OSStatReset	24	static
+../CsOS/Cs-OS3/os_stat.c:203:7:OSStatTaskCPUUsageInit	32	static
+../CsOS/Cs-OS3/os_stat.c:303:7:OS_StatTask	56	static
+../CsOS/Cs-OS3/os_stat.c:536:7:OS_StatTaskInit	64	static

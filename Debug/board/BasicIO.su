@@ -1,0 +1,15 @@
+../board/BasicIO.c:31:6:BIOOpen	16	static
+../board/BasicIO.c:85:7:BIORead	16	static
+../board/BasicIO.c:98:7:BIOGetChar	16	static
+../board/BasicIO.c:112:6:BIOWrite	16	static
+../board/BasicIO.c:121:6:BIOPutStrg	24	static
+../board/BasicIO.c:146:6:BIOOutDecWord	40	static
+../board/BasicIO.c:229:7:BIOGetStrg	24	static
+../board/BasicIO.c:266:6:BIOOutCRLF	8	static
+../board/BasicIO.c:280:7:BIOHexStrgtoWord	40	static
+../board/BasicIO.c:310:6:BIOOutHexByte	16	static
+../board/BasicIO.c:319:6:BIOOutHexHWord	16	static
+../board/BasicIO.c:328:6:BIOOutHexWord	16	static
+../board/BasicIO.c:339:14:bioIsHex	24	static
+../board/BasicIO.c:356:14:bioHtoB	24	static
+../board/BasicIO.c:374:14:bioHtoA	24	static

@@ -1,0 +1,5 @@
+../CsOS/Cs-OS3/os_msg.c:66:7:OS_MsgPoolInit	32	static
+../CsOS/Cs-OS3/os_msg.c:131:13:OS_MsgQFreeAll	24	static
+../CsOS/Cs-OS3/os_msg.c:173:7:OS_MsgQInit	16	static
+../CsOS/Cs-OS3/os_msg.c:210:8:OS_MsgQGet	32	static
+../CsOS/Cs-OS3/os_msg.c:294:7:OS_MsgQPut	32	static

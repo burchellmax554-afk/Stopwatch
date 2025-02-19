@@ -1,0 +1,8 @@
+../CsOS/Cs-OS3/os_data.c:74:7:OSDataCreate	32	static
+../CsOS/Cs-OS3/os_data.c:201:7:OSDataCreateExt	32	static
+../CsOS/Cs-OS3/os_data.c:337:13:OSDataDel	40	static
+../CsOS/Cs-OS3/os_data.c:488:11:OSDataFlush	24	static
+../CsOS/Cs-OS3/os_data.c:591:7:OSDataPend	40	static
+../CsOS/Cs-OS3/os_data.c:823:13:OSDataPendAbort	40	static
+../CsOS/Cs-OS3/os_data.c:959:7:OSDataPost	64	static
+../CsOS/Cs-OS3/os_data.c:1158:7:OS_DataStorageClr	24	static

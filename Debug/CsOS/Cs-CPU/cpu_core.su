@@ -1,0 +1,17 @@
+../CsOS/Cs-CPU/cpu_core.c:202:7:CPU_Init	8	static
+../CsOS/Cs-CPU/cpu_core.c:243:7:CPU_SW_Exception	4	static
+../CsOS/Cs-CPU/cpu_core.c:434:11:CPU_TS_Get32	16	static
+../CsOS/Cs-CPU/cpu_core.c:559:7:CPU_TS_Update	4	static
+../CsOS/Cs-CPU/cpu_core.c:596:18:CPU_TS_TmrFreqGet	24	static
+../CsOS/Cs-CPU/cpu_core.c:641:7:CPU_TS_TmrFreqSet	16	static
+../CsOS/Cs-CPU/cpu_core.c:1120:11:CPU_CntLeadZeros08	24	static
+../CsOS/Cs-CPU/cpu_core.c:1180:11:CPU_CntLeadZeros16	24	static
+../CsOS/Cs-CPU/cpu_core.c:1246:11:CPU_CntLeadZeros32	24	static
+../CsOS/Cs-CPU/cpu_core.c:1326:11:CPU_CntLeadZeros64	24	static
+../CsOS/Cs-CPU/cpu_core.c:1595:11:CPU_CntTrailZeros08	24	static
+../CsOS/Cs-CPU/cpu_core.c:1694:11:CPU_CntTrailZeros16	24	static
+../CsOS/Cs-CPU/cpu_core.c:1793:11:CPU_CntTrailZeros32	24	static
+../CsOS/Cs-CPU/cpu_core.c:1892:11:CPU_CntTrailZeros64	48	static
+../CsOS/Cs-CPU/cpu_core.c:1939:13:CPU_PopCnt32	32	static
+../CsOS/Cs-CPU/cpu_core.c:1978:7:CPU_StatReset	4	static
+../CsOS/Cs-CPU/cpu_core.c:2044:15:CPU_TS_Init	8	static

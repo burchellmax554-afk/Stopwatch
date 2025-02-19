@@ -1,0 +1,4 @@
+../source/AppLab2.c:56:6:main	56	static
+../source/AppLab2.c:97:13:appStartTask	64	static
+../source/AppLab2.c:158:13:appTaskTimerOut	48	static
+../source/AppLab2.c:222:13:appTaskTimerControl	40	static

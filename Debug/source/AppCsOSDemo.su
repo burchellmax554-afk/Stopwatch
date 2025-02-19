@@ -1,0 +1,4 @@
+../source/AppCsOSDemo.c:52:6:main	56	static
+../source/AppCsOSDemo.c:93:13:appStartTask	64	static
+../source/AppCsOSDemo.c:154:13:appTaskTimerOut	48	static
+../source/AppCsOSDemo.c:224:13:appTaskTimerControl	40	static

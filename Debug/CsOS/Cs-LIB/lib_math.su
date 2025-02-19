@@ -1,0 +1,4 @@
+../CsOS/Cs-LIB/lib_math.c:148:7:Math_Init	8	static
+../CsOS/Cs-LIB/lib_math.c:176:7:Math_RandSetSeed	24	static
+../CsOS/Cs-LIB/lib_math.c:216:11:Math_Rand	24	static
+../CsOS/Cs-LIB/lib_math.c:273:11:Math_RandSeed	24	static

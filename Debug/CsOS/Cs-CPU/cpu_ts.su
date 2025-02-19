@@ -1,0 +1,3 @@
+../CsOS/Cs-CPU/cpu_ts.c:154:7:CPU_TS_TmrInit	4	static
+../CsOS/Cs-CPU/cpu_ts.c:246:13:CPU_TS_TmrRd	16	static
+../CsOS/Cs-CPU/cpu_ts.c:307:13:CPU_TS32_to_uSec	64	static

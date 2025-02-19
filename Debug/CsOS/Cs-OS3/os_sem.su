@@ -1,0 +1,8 @@
+../CsOS/Cs-OS3/os_sem.c:77:7:OSSemCreate	32	static
+../CsOS/Cs-OS3/os_sem.c:188:7:OSSemCreateExt	32	static
+../CsOS/Cs-OS3/os_sem.c:310:13:OSSemDel	48	static
+../CsOS/Cs-OS3/os_sem.c:478:13:OSSemPend	32	static
+../CsOS/Cs-OS3/os_sem.c:712:13:OSSemPendAbort	48	static
+../CsOS/Cs-OS3/os_sem.c:837:13:OSSemPost	56	static
+../CsOS/Cs-OS3/os_sem.c:976:7:OSSemSet	32	static
+../CsOS/Cs-OS3/os_sem.c:1045:7:OS_SemClr	16	static
