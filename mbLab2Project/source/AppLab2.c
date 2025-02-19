@@ -1,12 +1,11 @@
 /*****************************************************************************************
-
+ * 10/06/2024, Max Burchell
  * The main file. This file controls 2 main things: Output and made change. It takes input 
  * from the timer in another file, then displays the correct time as a result. Also, it takes 
  * switch input to switch modes, though anything realating to timers in this regard is also
  * handled elsewhere
  * <<< Changed name to AppLab2
  * <<< git repo now has folder mbLab2Project 
- * Max Burchell, 2/19/25
 *****************************************************************************************/
 
 /* Include necessary header files */
