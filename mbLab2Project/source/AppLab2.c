@@ -1,19 +1,15 @@
 /*****************************************************************************************
-* A simple demo program for uCOS-III. In this case it uses Cesium3 (CsOS) RTOS - The
-* most recent version of uCOS.
-* It tests multitasking, the timer, and task semaphores.
-* This version is written for the MCXN947FRDM board.
-* If CsOS is working the green LED should toggle every 100ms and the red LED
-* should toggle every 1 second. SW2 can be used to mask off one of the LEDs.
-* Version 2024.2
-* 10/06/2024, Max Burchell
-*
-* * //<<< Changed name to AppLab2
-* //<<< git repo now has folder mbLab2Project 
-*
+
+ * The main file. This file controls 2 main things: Output and made change. It takes input 
+ * from the timer in another file, then displays the correct time as a result. Also, it takes 
+ * switch input to switch modes, though anything realating to timers in this regard is also
+ * handled elsewhere
+ * <<< Changed name to AppLab2
+ * <<< git repo now has folder mbLab2Project 
+ * Max Burchell, 2/19/25
 *****************************************************************************************/
 
-// Include necessary header files
+/* Include necessary header files */
 #include "MCUType.h"                /* Defines MCU-specific data types */
 #include "os.h"                      /* uC/OS-III header for RTOS functions */
 #include "FRDM_MCXN947ClkCfg.h"      /* Board-specific clock configuration */
@@ -23,13 +19,6 @@
 #include "app_cfg.h"                 /* Application configuration */
 #include "TimeCounter.h"             /* Timer counter functions */
 
-/*****************************************************************************************
-* <<< New definitions to better fit with lab 2
-*****************************************************************************************/
-#define APP_CFG_TASK_TIMER_OUT_STK_SIZE APP_CFG_TASK1_STK_SIZE /*Define variable names to better match lab2 over lab 1*/
-#define APP_CFG_TASK_TIMER_CTRL_STK_SIZE APP_CFG_TASK3_STK_SIZE /*Define variable names to better match lab 2 over lab 1*/
-#define APP_CFG_TASK_TIMER_OUT_PRIO APP_CFG_TASK1_PRIO /*Define variable names to better match lab 2 over lab 1*/
-#define APP_CFG_TASK_TIMER_CTRL_PRIO APP_CFG_TASK3_PRIO /*Define variable names to better match lab 2 over lab 1*/
 /*****************************************************************************************
 * Allocate task control blocks for different tasks.
 *****************************************************************************************/

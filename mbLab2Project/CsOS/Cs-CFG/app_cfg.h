@@ -46,11 +46,10 @@
 *********************************************************************************************************
 */
 
-#define APP_CFG_TASK_START_PRIO     6u
-#define APP_CFG_TASK1_PRIO          8u
-#define APP_CFG_TASK2_PRIO          10u
-#define APP_CFG_TASK3_PRIO          12u
-#define APP_CFG_SW_TASK_PRIO		14u
+#define APP_CFG_TASK_START_PRIO      6u
+#define APP_CFG_TASK_TIMER_OUT_PRIO  8u /* Changed from PP_CFG_TASK1_PRIO */
+#define APP_CFG_TASK_TIMER_CTRL_PRIO 12u /* Changed from APP_CFG_TASK3_PRIO */
+#define APP_CFG_SW_TASK_PRIO		 14u
 
 /*
 *********************************************************************************************************
@@ -58,10 +57,10 @@
 *********************************************************************************************************
 */
 
-#define APP_CFG_TASK_START_STK_SIZE 128u
-#define APP_CFG_TASK1_STK_SIZE      128u
-#define APP_CFG_TASK2_STK_SIZE      128u
-#define APP_CFG_TASK3_STK_SIZE      128u
-#define APP_CFG_SW_TASK_STK_SIZE	128u
+#define APP_CFG_TASK_START_STK_SIZE      128u
+#define APP_CFG_TASK_TIMER_OUT_STK_SIZE  128u /* Changed from APP_CFG_TASK1_STK_SIZE */
+#define APP_CFG_TASK_TIMER_CTRL_STK_SIZE 128u /*Changed from APP_CFG_TASK3_STK_SIZ*/
+#define APP_CFG_SW_TASK_STK_SIZE	     128u
+
 
 #endif
